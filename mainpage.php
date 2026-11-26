@@ -6,6 +6,7 @@
     <link rel="stylesheet" type="text/css" href="styles.css">
   </head>
   <?php
+    session_start();
     include_once('navbar.php');
   ?>
 
@@ -29,8 +30,9 @@
             }
           ?>
         </select>
+      <!-- Allows the user to type in requests-->
       requests:
-      <input name="Order[]" id="Order"> </input>
+      <input name="Order[]" id="Order" maxlength="40"> </input>
       <!-- Allows the user to enter the number of the specific item they want. -->
       Quantity:
       <input type = "number" name="Order[]" id="Order" min ="1"max ="99"value="1"step="1"size="1">
@@ -43,40 +45,69 @@
     <img src="Photos\Bruised_Pork.webp">
     <br>
     <form action="Processaddbasket.php" method="post">
-      <select name="Order" id="Order">Dish:
-      <?php
-      $stmt1= $conn->prepare("SELECT * FROM tblmenu WHERE foodType = 'pork'");
-      $stmt1->execute();
-      while($row = $stmt1->fetch(PDO::FETCH_ASSOC)){
-        echo('<option value='.$row["Name"].'>'.$row["Name"].'</option>');
-      }
-    ?>
+      Dish:
+      <select name="Order[]" id="Order">
+        <?php
+          $stmt1= $conn->prepare("SELECT * FROM tblmenu WHERE foodType = 'pork'");
+          $stmt1->execute();
+          while($row = $stmt1->fetch(PDO::FETCH_ASSOC)){
+            echo('<option value='.$row["FoodID"].'>'.$row["Name"].'</option>');
+          }
+        ?>
       </select>
+      requests:
+      <input name="Order[]" id="Order"> </input>
+      <!-- Allows the user to enter the number of the specific item they want. -->
+      Quantity:
+      <input type = "number" name="Order[]" id="Order" min ="1"max ="99"value="1"step="1"size="1">
+      <!-- Makes the button so user can submit values into database -->
+      <input type="submit" value="add to basket">
     </form>
     
     <h2 class="Chicken_dishes">Chicken dishes </h2>
     <img src="Photos\Honeylemonchicken.webp">
     <br>
     <form action="Processaddbasket.php" method="post">
-      <select name="Order" id="Order">Dish:
-      <?php
-      $stmt1= $conn->prepare("SELECT * FROM tblmenu WHERE foodType = 'chicken'");
-      $stmt1->execute();
-      while($row = $stmt1->fetch(PDO::FETCH_ASSOC)){
-        echo('<option value='.$row["Name"].'>'.$row["Name"].'</option>');
-      }
-    ?>
+      Dish:
+      <select name="Order" id="Order">
+        <?php
+          $stmt1= $conn->prepare("SELECT * FROM tblmenu WHERE foodType = 'chicken'");
+          $stmt1->execute();
+          while($row = $stmt1->fetch(PDO::FETCH_ASSOC)){
+            echo('<option value='.$row["FoodID"].'>'.$row["Name"].'</option>');
+          }
+        ?>
+      </select>
+      requests:
+      <input name="Order[]" id="Order"> </input>
+      <!-- Allows the user to enter the number of the specific item they want. -->
+      Quantity:
+      <input type = "number" name="Order[]" id="Order" min ="1"max ="99"value="1"step="1"size="1">
+      <!-- Makes the button so user can submit values into database -->
+      <input type="submit" value="add to basket">
+    </form>
 
     <h2 class="Dessert">Dessert</h2>
     <img src="Photos\Eggtart.webp">
     <br>
     <form action="Processaddbasket.php" method="post">
-      <select name="Order" id="Order">Dish:
+      Dish:
+      <select name="Order" id="Order">
       <?php
-      $stmt1= $conn->prepare("SELECT * FROM tblmenu WHERE foodType = 'dessert'");
+      $stmt1= $conn->prepare("SELECT * FROM tblmenu WHERE foodCategory = 'dessert'");
       $stmt1->execute();
       while($row = $stmt1->fetch(PDO::FETCH_ASSOC)){
-        echo('<option value='.$row["Name"].'>'.$row["Name"].'</option>');
+        echo('<option value='.$row["FoodID"].'>'.$row["Name"].'</option>');
       }
       ?>
+      </select>
+      requests:
+      <input name="Order[]" id="Order"> </input>
+      <!-- Allows the user to enter the number of the specific item they want. -->
+      Quantity:
+      <input type = "number" name="Order[]" id="Order" min ="1"max ="99"value="1"step="1"size="1">
+      <!-- Makes the button so user can submit values into database -->
+      <input type="submit" value="add to basket">
+      </form>
+
 </html>
