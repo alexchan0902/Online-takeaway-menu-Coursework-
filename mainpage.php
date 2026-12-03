@@ -69,7 +69,7 @@
     <br>
     <form action="Processaddbasket.php" method="post">
       Dish:
-      <select name="Order" id="Order">
+      <select name="Order[]" id="Order">
         <?php
           $stmt1= $conn->prepare("SELECT * FROM tblmenu WHERE foodType = 'chicken'");
           $stmt1->execute();
@@ -92,7 +92,7 @@
     <br>
     <form action="Processaddbasket.php" method="post">
       Dish:
-      <select name="Order" id="Order">
+      <select name="Order[]" id="Order">
       <?php
       $stmt1= $conn->prepare("SELECT * FROM tblmenu WHERE foodCategory = 'dessert'");
       $stmt1->execute();
