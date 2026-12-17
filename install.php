@@ -88,25 +88,27 @@
     $stmt1->execute();
 
     // create table for basket
-    $stmt1=$conn->prepare("DROP TABLE IF EXISTS tblbasket;
+    $stmt1 = $conn->prepare("DROP TABLE IF EXISTS tblbasket;
     CREATE TABLE tblbasket
-    (orderID INT(2) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    UserID INT(4) NOT NULL,
-    FoodID INT(4) NOT NULL,
-    requests Varchar(40) NOT NULL,
-    Quantity INT(2) NOT NULL);
+    (
+    BasketID INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    OrderID INT UNSIGNED NOT NULL,
+    FoodID INT UNSIGNED NOT NULL,
+    Requests VARCHAR(40) NOT NULL,
+    Quantity INT NOT NULL
+    );
     ");
     $stmt1->execute();
 
 
     // add default data
-    $stmt1=$conn->prepare("INSERT INTO tblbasket
-    (orderID,FoodID,requests,Quantity,UserID)
+    $stmt1 = $conn->prepare("INSERT INTO tblbasket
+    (BasketID,OrderID,FoodID,Requests,Quantity)
     VALUES
-    (NULL,'1','No garlic','1','1'),
-    (NULL,'2','No veggies','3','1')
+    (NULL,'1','1','No garlic','1'),
+    (NULL,'1','2','No veggies','3')
     ");
-    $stmt1->execute();    
+    $stmt1->execute();
     echo("<br>Table basket made.");
 
     // create table for allergen
